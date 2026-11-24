@@ -338,7 +338,7 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({
             <img
               src={imageSrc}
               alt={imageAlt || `${slug} preview`}
-              className="w-full aspect-[16/10] object-cover object-top"
+              className="w-full h-auto block object-contain bg-[#0b1012]"
             />
           ) : (
             <ScreenContent slug={slug} />

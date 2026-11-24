@@ -66,6 +66,7 @@ export const projects: ProjectCaseStudy[] = [
     tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL', 'JWT'],
     category: 'Full-Stack',
     deviceType: 'browser',
+    heroImage: '/projects/securelaw/sign-in.png',
     github:
       'https://github.com/iCET-Computer-Engineering-Technology/PrimeSprint-T1-SecureLaw-Frontend',
     demo: 'https://securelaw.vercel.app/',
@@ -106,40 +107,56 @@ export const projects: ProjectCaseStudy[] = [
       ],
       uiBreakdown: [
         {
-          id: 'dashboard',
-          title: 'Case Command Dashboard',
-          subtitle: 'High-clarity overview of active matters & deadlines',
+          id: 'user-management-dark',
+          title: 'Firm User Management (Dark)',
+          subtitle: 'Role-based access control, status filters & Light/Dark theme',
           uxRationale:
-            'Legal workflows are information-dense. We used a clean card-and-table hierarchy so practitioners can scan case status, priority, and next hearing dates within seconds.',
+            'Gives senior partners and administrators a high-contrast console to monitor total, active, senior, and disabled accounts, filter by role/status, and switch between Light/Dark modes.',
           keyElements: [
-            'Status filter pills (Active, Pending Review, Closed)',
-            'Quick-search case index with client metadata',
-            'Role-aware action bar',
+            'Total Users, Active, Senior & Disabled KPI summary',
+            'Username/email search with Role & Status filters',
+            'Account dropdown with Light/Dark theme switcher & quick nav',
           ],
+          image: '/projects/securelaw/user-management-dark.jpg',
         },
         {
-          id: 'vault',
-          title: 'Document & Evidence Vault',
-          subtitle: 'Structured file organization per case ID',
+          id: 'audit-logs',
+          title: 'Immutable Audit Logs',
+          subtitle: 'Tamper-evident record of AI queries, uploads & auth events',
           uxRationale:
-            'Grouped uploads by legal category rather than flat lists to eliminate version confusion and speed up document retrieval during hearings.',
+            'Tracks every system action—AI queries with model latency and PII mask counts (NAME, DATE, CASE, ORG, AMT), document uploads, logins, and user changes—with one-click log export.',
           keyElements: [
-            'Categorized document timeline',
-            'Access-level indicators per role',
-            'Instant preview & metadata tags',
+            'Action badges (AI_QUERY, DOCUMENT_UPLOAD, LOGIN_SUCCESS, USER_CREATED)',
+            'PII mask telemetry pills & model response latency',
+            'Immutable audit notice & Export Logs button',
           ],
+          image: '/projects/securelaw/audit-logs.jpg',
         },
         {
-          id: 'auth',
-          title: 'JWT Role-Guarded Portal',
-          subtitle: 'Secure onboarding & session lifecycle',
+          id: 'sign-in',
+          title: 'Administrator Sign-In',
+          subtitle: 'Monitored firm access with Email/Password & SSO',
           uxRationale:
-            'Clear inline validation and explicit role context prevent unauthorized navigation before requests even hit protected APIs.',
+            'Pairs an authoritative editorial legal quote and session-monitoring notice on the left with a clean credential + SSO sign-in form on the right.',
           keyElements: [
-            'Angular CanActivate route guards',
-            'JWT token refresh & expiry handling',
-            'Role-tailored navigation shell',
+            'Email/username & password login with 30-day session option',
+            'Sign in with SSO integration button',
+            'Authorized personnel & session-logging notice',
           ],
+          image: '/projects/securelaw/sign-in.png',
+        },
+        {
+          id: 'user-management-light',
+          title: 'User Management (Light Mode)',
+          subtitle: 'Clean daylight workspace for firm administrators',
+          uxRationale:
+            'Maintains full visual clarity and typographic hierarchy in Light mode for extended daytime firm administration.',
+          keyElements: [
+            'Instant Light/Dark theme parity',
+            'Inline Edit, Deactivate & Delete User actions',
+            'Consistent Firm Management Console header',
+          ],
+          image: '/projects/securelaw/user-management-light.jpg',
         },
       ],
       challenges: [
@@ -327,6 +344,7 @@ export const projects: ProjectCaseStudy[] = [
     tech: ['Next.js', 'Supabase', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Vercel'],
     category: 'Full-Stack',
     deviceType: 'browser',
+    heroImage: '/projects/folio/landing.jpg',
     github: 'https://github.com/SYIGEN-TRAINING/blog-next',
     caseStudy: {
       role: 'Full-Stack Team Member',
@@ -429,7 +447,7 @@ export const projects: ProjectCaseStudy[] = [
     tech: ['React', 'TypeScript', 'Rust', 'Tauri', 'SQLite'],
     category: 'Desktop & Systems',
     deviceType: 'desktop',
-    heroImage: '/projects/phonecare-pos/dashboard.png',
+    heroImage: '/projects/phonecare-pos/login.png',
     github: 'https://github.com/SYIGEN-TRAINING/pos-team-b',
     caseStudy: {
       role: 'Frontend & Desktop App Developer',
