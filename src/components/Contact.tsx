@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail,
+  MessageCircle,
   Phone,
   Send,
   CheckCircle,
@@ -129,17 +130,30 @@ export const Contact: React.FC = () => {
               </a>
 
               <a
-                href="https://wa.me/+94775456105"
+                href="tel:+94704211133"
                 className="flex items-center gap-4 p-4 rounded-2xl glass-card text-slate-300 hover:text-emerald-300 transition-colors"
               >
                 <div className="p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500/30 text-emerald-400">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="text-xs">
-                  <span className="block text-slate-400 font-mono">Phone / WhatsApp</span>
-                  <span className="font-semibold text-white">
-                    +94 77 545 6105 | +94 70 421 1133
-                  </span>
+                  <span className="block text-slate-400 font-mono">Phone</span>
+                  <span className="font-semibold text-white">+94 70 421 1133</span>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/94775456105"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 p-4 rounded-2xl glass-card text-slate-300 hover:text-emerald-300 transition-colors"
+              >
+                <div className="p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500/30 text-emerald-400">
+                  <MessageCircle className="w-5 h-5" />
+                </div>
+                <div className="text-xs">
+                  <span className="block text-slate-400 font-mono">WhatsApp</span>
+                  <span className="font-semibold text-white">+94 77 545 6105</span>
                 </div>
               </a>
 

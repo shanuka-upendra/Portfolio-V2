@@ -8,7 +8,8 @@ import { Experience } from './components/Experience';
 import { Education } from './components/Education';
 import { Certifications } from './components/Certifications';
 import { Projects } from './components/Projects';
-import { GitHubStats } from './components/GitHubStats';
+import { EngineeringApproach } from './components/EngineeringApproach';
+import { GitHubActivity3D } from './components/GitHubActivity3D';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ParticlesBackground } from './components/ParticlesBackground';
@@ -19,6 +20,9 @@ const AdminLogin = lazy(() =>
 );
 const AdminDashboard = lazy(() =>
   import('./pages/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const AllProjects = lazy(() =>
+  import('./pages/AllProjects').then((m) => ({ default: m.AllProjects }))
 );
 
 const PortfolioHome: React.FC = () => {
@@ -56,7 +60,8 @@ const PortfolioHome: React.FC = () => {
         <Education />
         <Projects />
         <Certifications />
-        <GitHubStats />
+        <EngineeringApproach />
+        <GitHubActivity3D />
         <Contact />
       </main>
       <Footer />
@@ -77,6 +82,7 @@ export const App: React.FC = () => {
       >
         <Routes>
           <Route path="/" element={<PortfolioHome />} />
+          <Route path="/projects" element={<AllProjects />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
