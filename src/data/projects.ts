@@ -420,15 +420,16 @@ export const projects: ProjectCaseStudy[] = [
     eyebrow: 'SYIGEN • DESKTOP APP • TAURI + RUST',
     headline: 'Offline-capable desktop POS & repair shop management system',
     summary:
-      'Cross-platform desktop point-of-sale application built with the SYIGEN team for a mobile phone retail and repair business, covering authentication, dashboards, inventory, and user management.',
+      'Cross-platform desktop point-of-sale and repair shop suite built with React, TypeScript, Rust, Tauri, and SQLite—covering counter checkout, batch inventory, repair ticket lifecycles, analytics, and staff access.',
     highlights: [
       'Lightweight native desktop binary powered by Tauri + Rust + React TypeScript',
-      'Local-first SQLite persistence for reliable offline retail & repair operations',
-      'Role-based staff authentication, analytics dashboard, and user management',
+      'Local-first SQLite persistence for reliable offline retail, batch stock & repair tracking',
+      'End-to-end repair ticketing, POS checkout, revenue analytics & role-based staff auth',
     ],
     tech: ['React', 'TypeScript', 'Rust', 'Tauri', 'SQLite'],
     category: 'Desktop & Systems',
     deviceType: 'desktop',
+    heroImage: '/projects/phonecare-pos/dashboard.png',
     github: 'https://github.com/SYIGEN-TRAINING/pos-team-b',
     caseStudy: {
       role: 'Frontend & Desktop App Developer',
@@ -436,16 +437,16 @@ export const projects: ProjectCaseStudy[] = [
       team: 'POS Team B (SYIGEN)',
       status: 'Completed Team Build',
       problem:
-        'Local mobile phone retail and repair shops need fast, reliable billing and repair-ticket tracking that does not stall when internet connectivity drops.',
+        'Local mobile phone retail and repair shops need fast, reliable billing, batch-level parts tracking, and repair-ticket workflows that never stall when internet connectivity drops.',
       solution:
-        'Built a native desktop POS using Tauri (Rust backend) and React TypeScript with local SQLite storage—combining web UI speed with native desktop reliability.',
+        'Built a native desktop POS using Tauri (Rust backend) and React TypeScript with local SQLite storage—uniting POS checkout, repair intake/approvals, batch inventory, and financial reporting in one fast desktop app.',
       targetUsers: 'Phone shop cashiers, repair technicians, and store managers.',
       architecture: [
         {
           layer: 'Desktop UI',
           tech: 'React + TypeScript',
           responsibility:
-            'POS checkout interface, staff login, management dashboards, and user administration.',
+            'POS checkout interface, repair ticket workflows, batch inventory modals, analytics charts, and staff auth.',
         },
         {
           layer: 'Native Bridge',
@@ -457,49 +458,129 @@ export const projects: ProjectCaseStudy[] = [
           layer: 'Local Storage',
           tech: 'SQLite',
           responsibility:
-            'Zero-latency local relational database for sales, repair jobs, and staff accounts.',
+            'Zero-latency local relational database for sales, product batches, repair jobs, customers, and staff accounts.',
         },
       ],
       technicalDecisions: [
         'Chose Tauri + Rust over Electron to keep installer size and RAM usage low on shop counter PCs.',
-        'Used SQLite so checkout and repair lookups remain instantaneous even offline.',
-        'Contributed to project scaffolding, authentication flow, dashboards, and user management modules.',
+        'Used SQLite so checkout, batch lookups, and repair ticket updates remain instantaneous offline.',
+        'Modeled product stock in batches (cost price, selling price, available quantity) for accurate margin and inventory tracking.',
       ],
       uiBreakdown: [
         {
-          id: 'pos-desk',
-          title: 'POS Checkout & Repair Queue',
-          subtitle: 'High-speed counter workflow',
+          id: 'dashboard',
+          title: 'Operations Dashboard',
+          subtitle: 'Daily sales, active repairs, low-stock alerts & quick actions',
           uxRationale:
-            'Cashiers need keyboard-friendly, high-contrast controls with clear item totals and repair ticket statuses at a glance.',
+            'Gives shop managers immediate visibility into today’s revenue, active repair queue, and low-stock warnings with one-click shortcuts for Customer, Product, and Repair registration.',
           keyElements: [
-            'Split catalog & live invoice panel',
-            'Repair ticket status tags (Diagnosing, Ready, Delivered)',
-            'Offline-ready SQLite sync indicator',
+            'Low-stock alert banner & KPI summary cards',
+            'Quick Action cards (Add Customer, Add Product, Register Repair)',
+            'Active Repair Queue table with status & ETA',
           ],
+          image: '/projects/phonecare-pos/dashboard.png',
         },
         {
-          id: 'dashboard',
-          title: 'Store Operations Dashboard',
-          subtitle: 'Daily sales, active repairs & staff activity',
+          id: 'pos-checkout',
+          title: 'POS Checkout & Cart',
+          subtitle: 'Fast counter billing with category pills & Cash/Card split',
           uxRationale:
-            'Managers see daily revenue, pending repairs, and low-stock alerts immediately after sign-in.',
+            'Split-pane layout pairs searchable product cards and category filters on the left with a persistent Current Order cart and Cash/Card checkout on the right.',
           keyElements: [
-            'Daily revenue & ticket KPI cards',
-            'Staff role & user management table',
-            'Quick-action shortcuts',
+            'Category filter pills (Display Screens, Batteries, Cables, Smartphones)',
+            'Live stock badges on every SKU card',
+            'Customer assignment, Cash/Card toggle & Checkout CTA',
           ],
+          image: '/projects/phonecare-pos/pos-checkout.jpg',
+        },
+        {
+          id: 'repairs',
+          title: 'Repair Management',
+          subtitle: 'End-to-end ticket tracking from intake to handover',
+          uxRationale:
+            'Color-coded status badges (Pending Approval, Approved, Collected, Cancelled), technician assignments, and balance-due columns let staff approve or update tickets in one click.',
+          keyElements: [
+            'Ticket search & status filter dropdown',
+            'Estimated cost vs. balance due tracking',
+            'Inline Approve, Cancel & Edit ticket actions',
+          ],
+          image: '/projects/phonecare-pos/repairs.png',
+        },
+        {
+          id: 'new-ticket',
+          title: 'New Repair Ticket Intake',
+          subtitle: 'Customer lookup + device IMEI & fault registration',
+          uxRationale:
+            'Lets staff either search an existing customer or register a new one inline before capturing device brand, model, IMEI/serial, and problem description.',
+          keyElements: [
+            'Existing customer instant search or inline registration',
+            'Brand, Model & optional IMEI/Serial fields',
+            'Structured fault description intake',
+          ],
+          image: '/projects/phonecare-pos/new-ticket.png',
+        },
+        {
+          id: 'products',
+          title: 'Products & Inventory',
+          subtitle: 'SKU catalog, stock health & total inventory valuation',
+          uxRationale:
+            'Highlights out-of-stock and low-stock items at the top alongside total SKU count and inventory value, with direct Batches and Edit controls per row.',
+          keyElements: [
+            'SKU Count, Out of Stock, Low Stock & Inventory Value KPIs',
+            'Barcode, Brand, Category & Status badges',
+            'Per-product Batches & Edit actions',
+          ],
+          image: '/projects/phonecare-pos/products.jpg',
+        },
+        {
+          id: 'batches',
+          title: 'Batch Stock Management',
+          subtitle: 'Receive new stock with cost & selling price per batch',
+          uxRationale:
+            'Modal splits new batch intake on the left from historical batch cost/selling margins and remaining units on the right.',
+          keyElements: [
+            'Auto-generated or custom batch number',
+            'Per-batch Cost vs. Selling price tracking',
+            'Available/total unit ratio pills',
+          ],
+          image: '/projects/phonecare-pos/batches.jpg',
+        },
+        {
+          id: 'reports',
+          title: 'Reports & Analytics',
+          subtitle: 'Revenue trends, repair distribution & data export',
+          uxRationale:
+            'Compares POS Sales vs. Repair Income over time alongside a Repair Status donut chart and one-click report export.',
+          keyElements: [
+            'Total Revenue, Pending Receivables & Active Repairs KPIs',
+            'POS Sales vs. Repair Income bar chart',
+            'Repair Status distribution donut & Export Data menu',
+          ],
+          image: '/projects/phonecare-pos/reports.png',
+        },
+        {
+          id: 'login',
+          title: 'Staff Sign-In Portal',
+          subtitle: 'Clean authentication with live shop snapshot',
+          uxRationale:
+            'Pairs a focused username/password sign-in form with a live shop preview card showing active diagnosing tickets, stock level, and daily revenue.',
+          keyElements: [
+            'Focused staff credential form',
+            'Live shop status preview panel',
+            'Role-gated session initialization',
+          ],
+          image: '/projects/phonecare-pos/login.png',
         },
       ],
       challenges: [
         {
           challenge: 'Bridging TypeScript frontend state cleanly with Rust Tauri commands.',
           solution:
-            'Typed all Tauri IPC payloads on the TypeScript side so database queries and auth responses stayed predictable across the team.',
+            'Typed all Tauri IPC payloads on the TypeScript side so database queries, batch updates, and auth responses stayed predictable across the team.',
         },
       ],
       outcomes: [
-        'Shipped a full desktop POS application with native performance and local SQLite persistence.',
+        'Shipped a full desktop POS & repair management application with native performance and local SQLite persistence.',
         'Strengthened cross-stack collaboration across React, TypeScript, and Rust.',
       ],
     },
