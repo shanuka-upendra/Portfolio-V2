@@ -52,6 +52,182 @@ export interface ProjectCaseStudy {
 
 export const projects: ProjectCaseStudy[] = [
   {
+    slug: 'syfit',
+    title: 'SyFIT',
+    eyebrow: 'SYIGEN • MOBILE & AI • FLUTTER + FIREBASE',
+    headline: 'Offline-first AI fitness & movement companion with Gemini coaching',
+    summary:
+      'Offline-first Flutter mobile app paired with TypeScript Firebase Cloud Functions, Android Health Connect background sync, community accountability circles, and safety-guarded Gemini AI coaching.',
+    highlights: [
+      'Feature-first Flutter architecture with Riverpod, GoRouter & offline Firestore persistence',
+      'TypeScript Cloud Functions with PII scrubbing, safety guardrails & audit logging before Gemini calls',
+      'Android Health Connect background sync (workmanager) & multi-flavor dev/prod Firebase environments',
+    ],
+    tech: [
+      'Flutter',
+      'Dart',
+      'Riverpod',
+      'GoRouter',
+      'TypeScript',
+      'Firebase Functions',
+      'Firestore',
+      'Gemini API',
+      'Health Connect',
+    ],
+    category: 'Full-Stack',
+    deviceType: 'mobile',
+    heroImage: '/projects/syfit/onboarding.jpg',
+    github: 'https://github.com/SYIGEN-TRAINING/Fitness_App',
+    caseStudy: {
+      role: 'Mobile & Full-Stack Developer',
+      timeline: 'Oct 2026 – Nov 2026',
+      team: 'Team of 4',
+      status: 'In Development',
+      problem:
+        'Many fitness apps feel heavy, break when offline, or expose unsafe and generic AI advice without user context.',
+      solution:
+        'SyFIT combines offline-first daily tracking and Android Health Connect background sync with a context-aware Gemini AI movement coach, weekly insights, and community accountability groups.',
+      targetUsers:
+        'Everyday users building consistent 15-minute movement habits with gentle, context-aware coaching.',
+      architecture: [
+        {
+          layer: 'Mobile Client',
+          tech: 'Flutter + Riverpod + GoRouter',
+          responsibility:
+            'Feature-first modules (auth, onboarding, home, health, exercise, insights, ai_coach, community, profile) with offline Firestore caching and workmanager sync.',
+        },
+        {
+          layer: 'AI & Backend',
+          tech: 'TypeScript + Cloud Functions + Gemini',
+          responsibility:
+            'Callable functions (coachChat, enhanceSuggestion) that build user context, scrub PII, enforce safety guardrails, and log audits before/after calling Gemini.',
+        },
+        {
+          layer: 'Data & Auth',
+          tech: 'Cloud Firestore + Firebase Auth',
+          responsibility:
+            'Stores user profiles, health logs, routines, AI coach threads, and community chats with offline persistence and Email/Google/Apple Sign-In.',
+        },
+      ],
+      technicalDecisions: [
+        'Kept Gemini API keys off the client by routing all AI coaching requests through TypeScript Firebase Cloud Functions.',
+        'Decoupled Health Connect background sync initialization from main() so network or consent checks never block app startup.',
+        'Configured dev and prod Android product flavors (appFlavor) to cleanly separate Firebase environments.',
+      ],
+      uiBreakdown: [
+        {
+          id: 'onboarding',
+          title: 'Welcome & Onboarding',
+          subtitle: 'Clear value proposition with interactive coach preview',
+          uxRationale:
+            'Introduces the 15-minute momentum philosophy upfront with a live preview of the SyFit Coach card and clear non-medical disclaimer.',
+          keyElements: [
+            'SyFit Coach preview card',
+            '3-pillar overview (Chat & coach, Track your day, Move together)',
+            'Get started & Sign in flow',
+          ],
+          image: '/projects/syfit/onboarding.jpg',
+        },
+        {
+          id: 'dashboard',
+          title: 'Daily Dashboard',
+          subtitle: 'Consistency, Steps, Water, Sleep, Training & Daily Coach Tip',
+          uxRationale:
+            'Surfaces daily consistency and gentle targets in a scannable 2-column grid alongside a contextual Daily Coach Tip and Quick Log FAB.',
+          keyElements: [
+            'Today / Week / Month / 3 Months timeframe switcher',
+            '6-metric bento grid (Consistency, Steps, Water, Sleep, Training, Balance)',
+            'Daily Coach Tip card & Quick Log action',
+          ],
+          image: '/projects/syfit/dashboard.png',
+        },
+        {
+          id: 'ai-coach',
+          title: 'Safety-Guarded AI Coach',
+          subtitle: 'Context-aware Gemini coaching with PII scrubbing',
+          uxRationale:
+            'Offers low-friction prompt chips (5-min desk stretch, warm-up, posture reset) backed by server-side PII scrubbing, safety guardrails, and offline on-device fallback.',
+          keyElements: [
+            'One-tap micro-movement prompt chips',
+            'Thread history & new chat controls',
+            'Client-side medical red-flag detection & offline fallback',
+          ],
+          image: '/projects/syfit/ai-coach.png',
+        },
+        {
+          id: 'health-tracking',
+          title: 'Health Connect & Tracking',
+          subtitle: 'Background Android Health Connect sync & hydration logs',
+          uxRationale:
+            'Shows live Health Connect connection status with manual Sync now trigger, daily progress bars, and quick-access coach tips.',
+          keyElements: [
+            'Health Connect status & Sync now control',
+            'Steps, Active minutes, Sleep & Hydration progress cards',
+            'Log manually & Weekly insights actions',
+          ],
+          image: '/projects/syfit/health-tracking.png',
+        },
+        {
+          id: 'suggestions',
+          title: 'Movement Opportunity Engine',
+          subtitle: 'Rule-based 2–10 min suggestions respecting sleep hours',
+          uxRationale:
+            'Caps daily nudges at 4/day and respects sleep hours so movement prompts stay supportive rather than overwhelming.',
+          keyElements: [
+            'Daily Quota tracker (0 / 4 used today)',
+            'Sleep-hours protection rule',
+            'On-demand Generate Now trigger',
+          ],
+          image: '/projects/syfit/suggestions.png',
+        },
+        {
+          id: 'community',
+          title: 'Community Circles',
+          subtitle: 'Small-group accountability without comparison',
+          uxRationale:
+            'Organizes users into supportive circles (My groups / Discover) with real-time Firestore group chat and a clear kindness-first prompt.',
+          keyElements: [
+            'My groups & Discover tabs',
+            'Create group & circle search',
+            'Real-time Firestore group messaging',
+          ],
+          image: '/projects/syfit/community.png',
+        },
+        {
+          id: 'sign-in',
+          title: 'Multi-Provider Auth',
+          subtitle: 'Email, Google Sign-In & Apple Sign-In via Firebase Auth',
+          uxRationale:
+            'Supports fast social onboarding alongside Email/Password authentication while keeping local preferences synced.',
+          keyElements: [
+            'Email & Password with visibility toggle',
+            'Continue with Google & Continue with Apple',
+            'Privacy reassurance footer',
+          ],
+          image: '/projects/syfit/sign-in.png',
+        },
+      ],
+      challenges: [
+        {
+          challenge:
+            'Exposing AI coaching safely without leaking API keys or personal health identifiers.',
+          solution:
+            'Routed all Gemini calls through TypeScript Cloud Functions with server-side PII scrubbing (pii_scrubber.ts), safety guardrails (safety_guardrails.ts), audit logs, and an automatic on-device offline fallback.',
+        },
+        {
+          challenge:
+            'Preventing Health Connect permission checks and network calls from blocking app launch.',
+          solution:
+            'Decoupled Health Connect background sync initialization from main() using workmanager and configured dev/prod Android flavors for clean environment isolation.',
+        },
+      ],
+      outcomes: [
+        'Built an offline-first Flutter + Firebase architecture with background Health Connect sync and real-time community circles.',
+        'Implemented end-to-end AI safety guardrails, PII scrubbing, and resilient offline fallback coaching.',
+      ],
+    },
+  },
+  {
     slug: 'securelaw',
     title: 'SecureLaw',
     eyebrow: 'PRIME SPRINT • LEGAL-TECH • FULL-STACK',
