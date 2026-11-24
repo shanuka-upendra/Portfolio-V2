@@ -110,11 +110,10 @@ const ScreenContent: React.FC<{ slug: string }> = ({ slug }) => {
             {['200 OK', '201 Created', '204 No Content', '302 Found'].map((opt, i) => (
               <div
                 key={opt}
-                className={`px-2.5 py-2 rounded-lg text-[10px] font-mono border ${
-                  i === 1
-                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200 font-semibold'
-                    : 'bg-white/[0.03] border-white/10 text-slate-300'
-                }`}
+                className={`px-2.5 py-2 rounded-lg text-[10px] font-mono border ${i === 1
+                  ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200 font-semibold'
+                  : 'bg-white/[0.03] border-white/10 text-slate-300'
+                  }`}
               >
                 {opt}
               </div>
@@ -159,11 +158,10 @@ const ScreenContent: React.FC<{ slug: string }> = ({ slug }) => {
             {['Admin', 'Editor', 'Moderator', 'Creator', 'Reader'].map((role, idx) => (
               <span
                 key={role}
-                className={`px-2 py-1 rounded-md text-[9px] font-mono border ${
-                  idx === 0
-                    ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
-                    : 'bg-white/[0.03] border-white/10 text-slate-400'
-                }`}
+                className={`px-2 py-1 rounded-md text-[9px] font-mono border ${idx === 0
+                  ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
+                  : 'bg-white/[0.03] border-white/10 text-slate-400'
+                  }`}
               >
                 {role}
               </span>
@@ -297,9 +295,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({
 
   return (
     <div
-      className={`relative w-full h-full flex items-center justify-center ${
-        variant === 'card' ? 'pt-4 pl-4 sm:pt-6 sm:pl-6' : ''
-      }`}
+      className={`relative w-full h-full flex items-center justify-center ${variant === 'card' ? 'pt-4 pl-4 sm:pt-6 sm:pl-6' : ''
+        }`}
     >
       {/* Subtle emerald ambient glow behind device */}
       <div className="absolute -inset-4 bg-emerald-500/10 blur-2xl rounded-full pointer-events-none" />
