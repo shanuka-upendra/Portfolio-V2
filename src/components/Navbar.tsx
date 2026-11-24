@@ -28,11 +28,11 @@ export const Navbar: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 flex items-center justify-center text-white shadow-lg shadow-emerald-950/40 group-hover:scale-105 transition-transform">
+          {/* <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 flex items-center justify-center text-white shadow-lg shadow-emerald-950/40 group-hover:scale-105 transition-transform">
             <Code2 className="w-4 h-4 text-emerald-100" />
-          </div>
+          </div> */}
           <span className="font-bold text-base tracking-tight text-white group-hover:text-emerald-300 transition-colors">
-            Shanuka<span className="text-emerald-400">.dev</span>
+            Shanuka<span className="text-emerald-400"> Upendra</span>
           </span>
         </a>
 
