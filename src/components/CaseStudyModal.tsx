@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, Maximize2, X } from 'lucide-react';
 import type { ProjectCaseStudy } from '../data/projects';
 import { ProjectMockup } from './ProjectMockup';
 
@@ -24,8 +24,18 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   });
   const [zoomedImage, setZoomedImage] = useState<{ src: string; alt: string } | null>(null);
 
+  const screens = project?.caseStudy.uiBreakdown ?? [];
+  const totalScreens = screens.length;
   const activeScreenIdx =
-    project && screenSelection.slug === project.slug ? screenSelection.idx : 0;
+    project && screenSelection.slug === project.slug
+      ? Math.min(screenSelection.idx, Math.max(totalScreens - 1, 0))
+      : 0;
+
+  const goToScreen = (nextIdx: number) => {
+    if (!project || totalScreens <= 1) return;
+    const wrapped = (nextIdx + totalScreens) % totalScreens;
+    setScreenSelection({ slug: project.slug, idx: wrapped });
+  };
 
   useEffect(() => {
     if (!project) return;
@@ -36,6 +46,18 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         } else {
           onClose();
         }
+      } else if (!zoomedImage && totalScreens > 1) {
+        if (e.key === 'ArrowRight') {
+          setScreenSelection((prev) => ({
+            slug: project.slug,
+            idx: ((prev.slug === project.slug ? prev.idx : 0) + 1) % totalScreens,
+          }));
+        } else if (e.key === 'ArrowLeft') {
+          setScreenSelection((prev) => ({
+            slug: project.slug,
+            idx: ((prev.slug === project.slug ? prev.idx : 0) - 1 + totalScreens) % totalScreens,
+          }));
+        }
       }
     };
     const originalOverflow = document.body.style.overflow;
@@ -45,7 +67,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose, zoomedImage]);
+  }, [project, onClose, zoomedImage, totalScreens]);
 
   if (!project) return null;
 
@@ -185,13 +207,45 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </div>
 
               <div className="relative group">
-                <ProjectMockup
-                  slug={project.slug}
-                  deviceType={project.deviceType}
-                  variant="modal"
-                  imageSrc={activeScreen?.image ?? project.heroImage}
-                  imageAlt={activeScreen?.title ?? project.title}
-                />
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeScreen?.id ?? activeScreenIdx}
+                    initial={{ opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -14 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <ProjectMockup
+                      slug={project.slug}
+                      deviceType={project.deviceType}
+                      variant="modal"
+                      imageSrc={activeScreen?.image ?? project.heroImage}
+                      imageAlt={activeScreen?.title ?? project.title}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {totalScreens > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => goToScreen(activeScreenIdx - 1)}
+                      aria-label="Previous screen"
+                      className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/70 hover:bg-white text-white hover:text-slate-950 border border-white/15 shadow-lg transition-all cursor-pointer z-10"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goToScreen(activeScreenIdx + 1)}
+                      aria-label="Next screen"
+                      className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/70 hover:bg-white text-white hover:text-slate-950 border border-white/15 shadow-lg transition-all cursor-pointer z-10"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
+
                 {(activeScreen?.image ?? project.heroImage) && (
                   <button
                     type="button"
@@ -201,13 +255,34 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                         alt: activeScreen?.title ?? project.title,
                       })
                     }
-                    className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black border border-white/15 text-[11px] font-mono text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                    className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black border border-white/15 text-[11px] font-mono text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer z-10"
                   >
                     <Maximize2 className="w-3 h-3 text-emerald-400" />
                     Expand
                   </button>
                 )}
               </div>
+
+              {totalScreens > 1 && (
+                <div className="flex items-center justify-center gap-2 pt-1">
+                  {screens.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => goToScreen(idx)}
+                      aria-label={`Go to ${s.title}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === activeScreenIdx
+                          ? 'w-6 bg-emerald-400'
+                          : 'w-1.5 bg-white/20 hover:bg-white/40'
+                      }`}
+                    />
+                  ))}
+                  <span className="ml-2 text-[11px] font-mono text-slate-400">
+                    {activeScreenIdx + 1} / {totalScreens}
+                  </span>
+                </div>
+              )}
 
               {activeScreen && (
                 <div className="grid sm:grid-cols-12 gap-6 pt-2">

@@ -52,6 +52,182 @@ export interface ProjectCaseStudy {
 
 export const projects: ProjectCaseStudy[] = [
   {
+    slug: 'syfit',
+    title: 'SyFIT',
+    eyebrow: 'SYIGEN • MOBILE & AI • FLUTTER + FIREBASE',
+    headline: 'Offline-first AI fitness & movement companion with Gemini coaching',
+    summary:
+      'Offline-first Flutter mobile app paired with TypeScript Firebase Cloud Functions, Android Health Connect background sync, community accountability circles, and safety-guarded Gemini AI coaching.',
+    highlights: [
+      'Feature-first Flutter architecture with Riverpod, GoRouter & offline Firestore persistence',
+      'TypeScript Cloud Functions with PII scrubbing, safety guardrails & audit logging before Gemini calls',
+      'Android Health Connect background sync (workmanager) & multi-flavor dev/prod Firebase environments',
+    ],
+    tech: [
+      'Flutter',
+      'Dart',
+      'Riverpod',
+      'GoRouter',
+      'TypeScript',
+      'Firebase Functions',
+      'Firestore',
+      'Gemini API',
+      'Health Connect',
+    ],
+    category: 'Full-Stack',
+    deviceType: 'mobile',
+    heroImage: '/projects/syfit/onboarding.jpg',
+    github: 'https://github.com/SYIGEN-TRAINING/Fitness_App',
+    caseStudy: {
+      role: 'Mobile & Full-Stack Developer',
+      timeline: 'Oct 2026 – Nov 2026',
+      team: 'Team of 4',
+      status: 'In Development',
+      problem:
+        'Many fitness apps feel heavy, break when offline, or expose unsafe and generic AI advice without user context.',
+      solution:
+        'SyFIT combines offline-first daily tracking and Android Health Connect background sync with a context-aware Gemini AI movement coach, weekly insights, and community accountability groups.',
+      targetUsers:
+        'Everyday users building consistent 15-minute movement habits with gentle, context-aware coaching.',
+      architecture: [
+        {
+          layer: 'Mobile Client',
+          tech: 'Flutter + Riverpod + GoRouter',
+          responsibility:
+            'Feature-first modules (auth, onboarding, home, health, exercise, insights, ai_coach, community, profile) with offline Firestore caching and workmanager sync.',
+        },
+        {
+          layer: 'AI & Backend',
+          tech: 'TypeScript + Cloud Functions + Gemini',
+          responsibility:
+            'Callable functions (coachChat, enhanceSuggestion) that build user context, scrub PII, enforce safety guardrails, and log audits before/after calling Gemini.',
+        },
+        {
+          layer: 'Data & Auth',
+          tech: 'Cloud Firestore + Firebase Auth',
+          responsibility:
+            'Stores user profiles, health logs, routines, AI coach threads, and community chats with offline persistence and Email/Google/Apple Sign-In.',
+        },
+      ],
+      technicalDecisions: [
+        'Kept Gemini API keys off the client by routing all AI coaching requests through TypeScript Firebase Cloud Functions.',
+        'Decoupled Health Connect background sync initialization from main() so network or consent checks never block app startup.',
+        'Configured dev and prod Android product flavors (appFlavor) to cleanly separate Firebase environments.',
+      ],
+      uiBreakdown: [
+        {
+          id: 'onboarding',
+          title: 'Welcome & Onboarding',
+          subtitle: 'Clear value proposition with interactive coach preview',
+          uxRationale:
+            'Introduces the 15-minute momentum philosophy upfront with a live preview of the SyFit Coach card and clear non-medical disclaimer.',
+          keyElements: [
+            'SyFit Coach preview card',
+            '3-pillar overview (Chat & coach, Track your day, Move together)',
+            'Get started & Sign in flow',
+          ],
+          image: '/projects/syfit/onboarding.jpg',
+        },
+        {
+          id: 'dashboard',
+          title: 'Daily Dashboard',
+          subtitle: 'Consistency, Steps, Water, Sleep, Training & Daily Coach Tip',
+          uxRationale:
+            'Surfaces daily consistency and gentle targets in a scannable 2-column grid alongside a contextual Daily Coach Tip and Quick Log FAB.',
+          keyElements: [
+            'Today / Week / Month / 3 Months timeframe switcher',
+            '6-metric bento grid (Consistency, Steps, Water, Sleep, Training, Balance)',
+            'Daily Coach Tip card & Quick Log action',
+          ],
+          image: '/projects/syfit/dashboard.png',
+        },
+        {
+          id: 'ai-coach',
+          title: 'Safety-Guarded AI Coach',
+          subtitle: 'Context-aware Gemini coaching with PII scrubbing',
+          uxRationale:
+            'Offers low-friction prompt chips (5-min desk stretch, warm-up, posture reset) backed by server-side PII scrubbing, safety guardrails, and offline on-device fallback.',
+          keyElements: [
+            'One-tap micro-movement prompt chips',
+            'Thread history & new chat controls',
+            'Client-side medical red-flag detection & offline fallback',
+          ],
+          image: '/projects/syfit/ai-coach.png',
+        },
+        {
+          id: 'health-tracking',
+          title: 'Health Connect & Tracking',
+          subtitle: 'Background Android Health Connect sync & hydration logs',
+          uxRationale:
+            'Shows live Health Connect connection status with manual Sync now trigger, daily progress bars, and quick-access coach tips.',
+          keyElements: [
+            'Health Connect status & Sync now control',
+            'Steps, Active minutes, Sleep & Hydration progress cards',
+            'Log manually & Weekly insights actions',
+          ],
+          image: '/projects/syfit/health-tracking.png',
+        },
+        {
+          id: 'suggestions',
+          title: 'Movement Opportunity Engine',
+          subtitle: 'Rule-based 2–10 min suggestions respecting sleep hours',
+          uxRationale:
+            'Caps daily nudges at 4/day and respects sleep hours so movement prompts stay supportive rather than overwhelming.',
+          keyElements: [
+            'Daily Quota tracker (0 / 4 used today)',
+            'Sleep-hours protection rule',
+            'On-demand Generate Now trigger',
+          ],
+          image: '/projects/syfit/suggestions.png',
+        },
+        {
+          id: 'community',
+          title: 'Community Circles',
+          subtitle: 'Small-group accountability without comparison',
+          uxRationale:
+            'Organizes users into supportive circles (My groups / Discover) with real-time Firestore group chat and a clear kindness-first prompt.',
+          keyElements: [
+            'My groups & Discover tabs',
+            'Create group & circle search',
+            'Real-time Firestore group messaging',
+          ],
+          image: '/projects/syfit/community.png',
+        },
+        {
+          id: 'sign-in',
+          title: 'Multi-Provider Auth',
+          subtitle: 'Email, Google Sign-In & Apple Sign-In via Firebase Auth',
+          uxRationale:
+            'Supports fast social onboarding alongside Email/Password authentication while keeping local preferences synced.',
+          keyElements: [
+            'Email & Password with visibility toggle',
+            'Continue with Google & Continue with Apple',
+            'Privacy reassurance footer',
+          ],
+          image: '/projects/syfit/sign-in.png',
+        },
+      ],
+      challenges: [
+        {
+          challenge:
+            'Exposing AI coaching safely without leaking API keys or personal health identifiers.',
+          solution:
+            'Routed all Gemini calls through TypeScript Cloud Functions with server-side PII scrubbing (pii_scrubber.ts), safety guardrails (safety_guardrails.ts), audit logs, and an automatic on-device offline fallback.',
+        },
+        {
+          challenge:
+            'Preventing Health Connect permission checks and network calls from blocking app launch.',
+          solution:
+            'Decoupled Health Connect background sync initialization from main() using workmanager and configured dev/prod Android flavors for clean environment isolation.',
+        },
+      ],
+      outcomes: [
+        'Built an offline-first Flutter + Firebase architecture with background Health Connect sync and real-time community circles.',
+        'Implemented end-to-end AI safety guardrails, PII scrubbing, and resilient offline fallback coaching.',
+      ],
+    },
+  },
+  {
     slug: 'securelaw',
     title: 'SecureLaw',
     eyebrow: 'PRIME SPRINT • LEGAL-TECH • FULL-STACK',
@@ -66,6 +242,7 @@ export const projects: ProjectCaseStudy[] = [
     tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL', 'JWT'],
     category: 'Full-Stack',
     deviceType: 'browser',
+    heroImage: '/projects/securelaw/sign-in.png',
     github:
       'https://github.com/iCET-Computer-Engineering-Technology/PrimeSprint-T1-SecureLaw-Frontend',
     demo: 'https://securelaw.vercel.app/',
@@ -106,40 +283,56 @@ export const projects: ProjectCaseStudy[] = [
       ],
       uiBreakdown: [
         {
-          id: 'dashboard',
-          title: 'Case Command Dashboard',
-          subtitle: 'High-clarity overview of active matters & deadlines',
+          id: 'user-management-dark',
+          title: 'Firm User Management (Dark)',
+          subtitle: 'Role-based access control, status filters & Light/Dark theme',
           uxRationale:
-            'Legal workflows are information-dense. We used a clean card-and-table hierarchy so practitioners can scan case status, priority, and next hearing dates within seconds.',
+            'Gives senior partners and administrators a high-contrast console to monitor total, active, senior, and disabled accounts, filter by role/status, and switch between Light/Dark modes.',
           keyElements: [
-            'Status filter pills (Active, Pending Review, Closed)',
-            'Quick-search case index with client metadata',
-            'Role-aware action bar',
+            'Total Users, Active, Senior & Disabled KPI summary',
+            'Username/email search with Role & Status filters',
+            'Account dropdown with Light/Dark theme switcher & quick nav',
           ],
+          image: '/projects/securelaw/user-management-dark.jpg',
         },
         {
-          id: 'vault',
-          title: 'Document & Evidence Vault',
-          subtitle: 'Structured file organization per case ID',
+          id: 'audit-logs',
+          title: 'Immutable Audit Logs',
+          subtitle: 'Tamper-evident record of AI queries, uploads & auth events',
           uxRationale:
-            'Grouped uploads by legal category rather than flat lists to eliminate version confusion and speed up document retrieval during hearings.',
+            'Tracks every system action—AI queries with model latency and PII mask counts (NAME, DATE, CASE, ORG, AMT), document uploads, logins, and user changes—with one-click log export.',
           keyElements: [
-            'Categorized document timeline',
-            'Access-level indicators per role',
-            'Instant preview & metadata tags',
+            'Action badges (AI_QUERY, DOCUMENT_UPLOAD, LOGIN_SUCCESS, USER_CREATED)',
+            'PII mask telemetry pills & model response latency',
+            'Immutable audit notice & Export Logs button',
           ],
+          image: '/projects/securelaw/audit-logs.jpg',
         },
         {
-          id: 'auth',
-          title: 'JWT Role-Guarded Portal',
-          subtitle: 'Secure onboarding & session lifecycle',
+          id: 'sign-in',
+          title: 'Administrator Sign-In',
+          subtitle: 'Monitored firm access with Email/Password & SSO',
           uxRationale:
-            'Clear inline validation and explicit role context prevent unauthorized navigation before requests even hit protected APIs.',
+            'Pairs an authoritative editorial legal quote and session-monitoring notice on the left with a clean credential + SSO sign-in form on the right.',
           keyElements: [
-            'Angular CanActivate route guards',
-            'JWT token refresh & expiry handling',
-            'Role-tailored navigation shell',
+            'Email/username & password login with 30-day session option',
+            'Sign in with SSO integration button',
+            'Authorized personnel & session-logging notice',
           ],
+          image: '/projects/securelaw/sign-in.png',
+        },
+        {
+          id: 'user-management-light',
+          title: 'User Management (Light Mode)',
+          subtitle: 'Clean daylight workspace for firm administrators',
+          uxRationale:
+            'Maintains full visual clarity and typographic hierarchy in Light mode for extended daytime firm administration.',
+          keyElements: [
+            'Instant Light/Dark theme parity',
+            'Inline Edit, Deactivate & Delete User actions',
+            'Consistent Firm Management Console header',
+          ],
+          image: '/projects/securelaw/user-management-light.jpg',
         },
       ],
       challenges: [
@@ -327,6 +520,7 @@ export const projects: ProjectCaseStudy[] = [
     tech: ['Next.js', 'Supabase', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Vercel'],
     category: 'Full-Stack',
     deviceType: 'browser',
+    heroImage: '/projects/folio/landing.jpg',
     github: 'https://github.com/SYIGEN-TRAINING/blog-next',
     caseStudy: {
       role: 'Full-Stack Team Member',
@@ -420,15 +614,16 @@ export const projects: ProjectCaseStudy[] = [
     eyebrow: 'SYIGEN • DESKTOP APP • TAURI + RUST',
     headline: 'Offline-capable desktop POS & repair shop management system',
     summary:
-      'Cross-platform desktop point-of-sale application built with the SYIGEN team for a mobile phone retail and repair business, covering authentication, dashboards, inventory, and user management.',
+      'Cross-platform desktop point-of-sale and repair shop suite built with React, TypeScript, Rust, Tauri, and SQLite—covering counter checkout, batch inventory, repair ticket lifecycles, analytics, and staff access.',
     highlights: [
       'Lightweight native desktop binary powered by Tauri + Rust + React TypeScript',
-      'Local-first SQLite persistence for reliable offline retail & repair operations',
-      'Role-based staff authentication, analytics dashboard, and user management',
+      'Local-first SQLite persistence for reliable offline retail, batch stock & repair tracking',
+      'End-to-end repair ticketing, POS checkout, revenue analytics & role-based staff auth',
     ],
     tech: ['React', 'TypeScript', 'Rust', 'Tauri', 'SQLite'],
     category: 'Desktop & Systems',
     deviceType: 'desktop',
+    heroImage: '/projects/phonecare-pos/login.png',
     github: 'https://github.com/SYIGEN-TRAINING/pos-team-b',
     caseStudy: {
       role: 'Frontend & Desktop App Developer',
@@ -436,16 +631,16 @@ export const projects: ProjectCaseStudy[] = [
       team: 'POS Team B (SYIGEN)',
       status: 'Completed Team Build',
       problem:
-        'Local mobile phone retail and repair shops need fast, reliable billing and repair-ticket tracking that does not stall when internet connectivity drops.',
+        'Local mobile phone retail and repair shops need fast, reliable billing, batch-level parts tracking, and repair-ticket workflows that never stall when internet connectivity drops.',
       solution:
-        'Built a native desktop POS using Tauri (Rust backend) and React TypeScript with local SQLite storage—combining web UI speed with native desktop reliability.',
+        'Built a native desktop POS using Tauri (Rust backend) and React TypeScript with local SQLite storage—uniting POS checkout, repair intake/approvals, batch inventory, and financial reporting in one fast desktop app.',
       targetUsers: 'Phone shop cashiers, repair technicians, and store managers.',
       architecture: [
         {
           layer: 'Desktop UI',
           tech: 'React + TypeScript',
           responsibility:
-            'POS checkout interface, staff login, management dashboards, and user administration.',
+            'POS checkout interface, repair ticket workflows, batch inventory modals, analytics charts, and staff auth.',
         },
         {
           layer: 'Native Bridge',
@@ -457,49 +652,129 @@ export const projects: ProjectCaseStudy[] = [
           layer: 'Local Storage',
           tech: 'SQLite',
           responsibility:
-            'Zero-latency local relational database for sales, repair jobs, and staff accounts.',
+            'Zero-latency local relational database for sales, product batches, repair jobs, customers, and staff accounts.',
         },
       ],
       technicalDecisions: [
         'Chose Tauri + Rust over Electron to keep installer size and RAM usage low on shop counter PCs.',
-        'Used SQLite so checkout and repair lookups remain instantaneous even offline.',
-        'Contributed to project scaffolding, authentication flow, dashboards, and user management modules.',
+        'Used SQLite so checkout, batch lookups, and repair ticket updates remain instantaneous offline.',
+        'Modeled product stock in batches (cost price, selling price, available quantity) for accurate margin and inventory tracking.',
       ],
       uiBreakdown: [
         {
-          id: 'pos-desk',
-          title: 'POS Checkout & Repair Queue',
-          subtitle: 'High-speed counter workflow',
+          id: 'dashboard',
+          title: 'Operations Dashboard',
+          subtitle: 'Daily sales, active repairs, low-stock alerts & quick actions',
           uxRationale:
-            'Cashiers need keyboard-friendly, high-contrast controls with clear item totals and repair ticket statuses at a glance.',
+            'Gives shop managers immediate visibility into today’s revenue, active repair queue, and low-stock warnings with one-click shortcuts for Customer, Product, and Repair registration.',
           keyElements: [
-            'Split catalog & live invoice panel',
-            'Repair ticket status tags (Diagnosing, Ready, Delivered)',
-            'Offline-ready SQLite sync indicator',
+            'Low-stock alert banner & KPI summary cards',
+            'Quick Action cards (Add Customer, Add Product, Register Repair)',
+            'Active Repair Queue table with status & ETA',
           ],
+          image: '/projects/phonecare-pos/dashboard.png',
         },
         {
-          id: 'dashboard',
-          title: 'Store Operations Dashboard',
-          subtitle: 'Daily sales, active repairs & staff activity',
+          id: 'pos-checkout',
+          title: 'POS Checkout & Cart',
+          subtitle: 'Fast counter billing with category pills & Cash/Card split',
           uxRationale:
-            'Managers see daily revenue, pending repairs, and low-stock alerts immediately after sign-in.',
+            'Split-pane layout pairs searchable product cards and category filters on the left with a persistent Current Order cart and Cash/Card checkout on the right.',
           keyElements: [
-            'Daily revenue & ticket KPI cards',
-            'Staff role & user management table',
-            'Quick-action shortcuts',
+            'Category filter pills (Display Screens, Batteries, Cables, Smartphones)',
+            'Live stock badges on every SKU card',
+            'Customer assignment, Cash/Card toggle & Checkout CTA',
           ],
+          image: '/projects/phonecare-pos/pos-checkout.jpg',
+        },
+        {
+          id: 'repairs',
+          title: 'Repair Management',
+          subtitle: 'End-to-end ticket tracking from intake to handover',
+          uxRationale:
+            'Color-coded status badges (Pending Approval, Approved, Collected, Cancelled), technician assignments, and balance-due columns let staff approve or update tickets in one click.',
+          keyElements: [
+            'Ticket search & status filter dropdown',
+            'Estimated cost vs. balance due tracking',
+            'Inline Approve, Cancel & Edit ticket actions',
+          ],
+          image: '/projects/phonecare-pos/repairs.png',
+        },
+        {
+          id: 'new-ticket',
+          title: 'New Repair Ticket Intake',
+          subtitle: 'Customer lookup + device IMEI & fault registration',
+          uxRationale:
+            'Lets staff either search an existing customer or register a new one inline before capturing device brand, model, IMEI/serial, and problem description.',
+          keyElements: [
+            'Existing customer instant search or inline registration',
+            'Brand, Model & optional IMEI/Serial fields',
+            'Structured fault description intake',
+          ],
+          image: '/projects/phonecare-pos/new-ticket.png',
+        },
+        {
+          id: 'products',
+          title: 'Products & Inventory',
+          subtitle: 'SKU catalog, stock health & total inventory valuation',
+          uxRationale:
+            'Highlights out-of-stock and low-stock items at the top alongside total SKU count and inventory value, with direct Batches and Edit controls per row.',
+          keyElements: [
+            'SKU Count, Out of Stock, Low Stock & Inventory Value KPIs',
+            'Barcode, Brand, Category & Status badges',
+            'Per-product Batches & Edit actions',
+          ],
+          image: '/projects/phonecare-pos/products.jpg',
+        },
+        {
+          id: 'batches',
+          title: 'Batch Stock Management',
+          subtitle: 'Receive new stock with cost & selling price per batch',
+          uxRationale:
+            'Modal splits new batch intake on the left from historical batch cost/selling margins and remaining units on the right.',
+          keyElements: [
+            'Auto-generated or custom batch number',
+            'Per-batch Cost vs. Selling price tracking',
+            'Available/total unit ratio pills',
+          ],
+          image: '/projects/phonecare-pos/batches.jpg',
+        },
+        {
+          id: 'reports',
+          title: 'Reports & Analytics',
+          subtitle: 'Revenue trends, repair distribution & data export',
+          uxRationale:
+            'Compares POS Sales vs. Repair Income over time alongside a Repair Status donut chart and one-click report export.',
+          keyElements: [
+            'Total Revenue, Pending Receivables & Active Repairs KPIs',
+            'POS Sales vs. Repair Income bar chart',
+            'Repair Status distribution donut & Export Data menu',
+          ],
+          image: '/projects/phonecare-pos/reports.png',
+        },
+        {
+          id: 'login',
+          title: 'Staff Sign-In Portal',
+          subtitle: 'Clean authentication with live shop snapshot',
+          uxRationale:
+            'Pairs a focused username/password sign-in form with a live shop preview card showing active diagnosing tickets, stock level, and daily revenue.',
+          keyElements: [
+            'Focused staff credential form',
+            'Live shop status preview panel',
+            'Role-gated session initialization',
+          ],
+          image: '/projects/phonecare-pos/login.png',
         },
       ],
       challenges: [
         {
           challenge: 'Bridging TypeScript frontend state cleanly with Rust Tauri commands.',
           solution:
-            'Typed all Tauri IPC payloads on the TypeScript side so database queries and auth responses stayed predictable across the team.',
+            'Typed all Tauri IPC payloads on the TypeScript side so database queries, batch updates, and auth responses stayed predictable across the team.',
         },
       ],
       outcomes: [
-        'Shipped a full desktop POS application with native performance and local SQLite persistence.',
+        'Shipped a full desktop POS & repair management application with native performance and local SQLite persistence.',
         'Strengthened cross-stack collaboration across React, TypeScript, and Rust.',
       ],
     },

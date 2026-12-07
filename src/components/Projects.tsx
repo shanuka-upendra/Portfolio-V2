@@ -1,17 +1,13 @@
 import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { type ProjectCaseStudy, type ProjectCategory } from '../data/projects';
+import { type ProjectCaseStudy } from '../data/projects';
 import { useProjects, trackProjectView } from '../hooks/useProjects';
 import { ProjectMockup } from './ProjectMockup';
 import { CaseStudyModal } from './CaseStudyModal';
 
-const CATEGORIES: ('All' | ProjectCategory)[] = [
-  'All',
-  'Full-Stack',
-  'Desktop & Systems',
-  'Frontend',
-];
+const FEATURED_SLUGS = ['securelaw', 'skill-duel', 'syfit'];
 
 const MARQUEE_ITEMS = [
   'CLEAN ARCHITECTURE',
@@ -108,7 +104,6 @@ const StackedProjectCard: React.FC<StackedCardProps> = ({
 
 export const Projects: React.FC = () => {
   const { projects } = useProjects();
-  const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
   const [activeSlug, setActiveSlug] = useState<string | null>(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get('project');
@@ -139,10 +134,9 @@ export const Projects: React.FC = () => {
     window.history.replaceState({}, '', url.toString());
   };
 
-  const filteredProjects =
-    selectedCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+  const featuredProjects = FEATURED_SLUGS.map((slug) =>
+    projects.find((p) => p.slug === slug)
+  ).filter((p): p is ProjectCaseStudy => Boolean(p));
 
   return (
     <section id="projects" className="py-24 relative z-10 border-t border-white/5 overflow-x-clip">
@@ -158,7 +152,7 @@ export const Projects: React.FC = () => {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-14">
           <h2 className="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 mb-2">
             05. Curated Work
           </h2>
@@ -174,36 +168,29 @@ export const Projects: React.FC = () => {
           </p>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
-          {CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
-                selectedCategory === category
-                  ? 'bg-white text-slate-950 font-semibold shadow-md'
-                  : 'bg-white/[0.04] text-slate-300 hover:bg-white/10 border border-white/10'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        {/* Sticky Stacking Cards Container */}
+        {/* Sticky Stacking Cards Container (Top 3 Featured) */}
         <div ref={stackContainerRef} className="relative space-y-10 pb-8">
-          {filteredProjects.map((project, idx) => (
+          {featuredProjects.map((project, idx) => (
             <StackedProjectCard
               key={project.slug}
               project={project}
               idx={idx}
-              total={filteredProjects.length}
+              total={featuredProjects.length}
               progress={scrollYProgress}
               onOpen={openCaseStudy}
             />
           ))}
+        </div>
+
+        {/* View All Projects CTA */}
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.06] hover:bg-white text-white hover:text-slate-950 border border-white/15 font-semibold text-sm transition-all shadow-lg"
+          >
+            View All Projects ({projects.length})
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
 
