@@ -44,7 +44,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-32 pb-16 flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-[100dvh] pt-24 sm:pt-32 pb-12 sm:pb-16 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Personalfolio-inspired Orbital Rings & Emerald Radial Spotlight */}
       <div
@@ -70,12 +70,12 @@ export const Hero: React.FC = () => {
         className="hidden sm:block pointer-events-none absolute bottom-44 left-[16%] w-5 h-5 text-emerald-300/40 animate-pulse"
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center space-y-6"
+          className="flex flex-col items-center space-y-5 sm:space-y-6"
         >
           {/* Centered Avatar + Availability Pill */}
           <div className="flex flex-col items-center gap-3">
@@ -99,17 +99,17 @@ export const Hero: React.FC = () => {
 
           {/* Editorial Headline */}
           <div className="space-y-3">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08]">
+            <h1 className="text-[2.15rem] sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
               Hello, I&apos;m{' '}
               <span className="font-editorial italic font-normal text-emerald-300">
                 Shanuka Upendra
               </span>
             </h1>
 
-            <div className="h-9 flex items-center justify-center text-base sm:text-xl font-mono text-slate-300">
-              <Terminal className="w-4 h-4 text-emerald-400 mr-2.5 shrink-0" />
+            <div className="min-h-9 flex items-center justify-center text-sm sm:text-xl font-mono text-slate-300">
+              <Terminal className="w-4 h-4 text-emerald-400 mr-2 shrink-0" />
               <span>{typedText}</span>
-              <span className="w-2 h-5 bg-emerald-400 ml-1 animate-pulse" />
+              <span className="w-2 h-4 sm:h-5 bg-emerald-400 ml-1 animate-pulse shrink-0" />
             </div>
           </div>
 
@@ -121,16 +121,16 @@ export const Hero: React.FC = () => {
           </p>
 
           {/* Personalfolio High-Contrast Pill CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-white text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-colors shadow-lg"
             >
               Let&apos;s Talk <ArrowUpRight className="w-4 h-4" />
             </a>
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/15 text-white font-medium text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/15 text-white font-medium text-sm transition-colors"
             >
               View Case Studies
             </a>
@@ -138,7 +138,7 @@ export const Hero: React.FC = () => {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs transition-colors"
             >
               <Download className="w-3.5 h-3.5" /> Resume
             </a>
@@ -178,13 +178,13 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.6 }}
-          className="mt-16 pt-8 border-t border-white/10"
+          className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-white/10 w-full"
         >
           <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-500 mb-5">
             Core Engineering Stack
           </p>
 
-          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="relative w-full max-w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
             <div className="animate-marquee flex items-center">
               {[...CORE_STACK, ...CORE_STACK, ...CORE_STACK, ...CORE_STACK].map((item, idx) => (
                 <span

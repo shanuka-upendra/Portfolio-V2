@@ -9,7 +9,6 @@ import { Education } from './components/Education';
 import { Certifications } from './components/Certifications';
 import { Projects } from './components/Projects';
 import { EngineeringApproach } from './components/EngineeringApproach';
-import { GitHubActivity3D } from './components/GitHubActivity3D';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ParticlesBackground } from './components/ParticlesBackground';
@@ -23,6 +22,9 @@ const AdminDashboard = lazy(() =>
 );
 const AllProjects = lazy(() =>
   import('./pages/AllProjects').then((m) => ({ default: m.AllProjects }))
+);
+const GitHubActivity3D = lazy(() =>
+  import('./components/GitHubActivity3D').then((m) => ({ default: m.GitHubActivity3D }))
 );
 
 const PortfolioHome: React.FC = () => {
@@ -61,7 +63,9 @@ const PortfolioHome: React.FC = () => {
         <Projects />
         <Certifications />
         <EngineeringApproach />
-        <GitHubActivity3D />
+        <Suspense fallback={<div className="py-24" />}>
+          <GitHubActivity3D />
+        </Suspense>
         <Contact />
       </main>
       <Footer />
