@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 interface DayCell {
@@ -54,10 +54,88 @@ function generateContributionGrid(): DayCell[] {
   return cells;
 }
 
+interface SkylineCellProps {
+  cell: DayCell;
+  isSelected: boolean;
+  onSelect: (id: number) => void;
+}
+
+const SkylineCell = memo<SkylineCellProps>(({ cell, isSelected, onSelect }) => {
+  const heightPx = cell.count === 0 ? 4 : Math.min(8 + cell.count * 3.4, 72);
+  const isHigh = cell.count >= 12;
+  const isMid = cell.count >= 5 && cell.count < 12;
+
+  const topColor = isSelected
+    ? 'bg-white shadow-[0_0_14px_rgba(52,211,153,0.8)]'
+    : isHigh
+      ? 'bg-emerald-300'
+      : isMid
+        ? 'bg-emerald-500'
+        : cell.count > 0
+          ? 'bg-emerald-800/90'
+          : 'bg-white/[0.06]';
+
+  const sideColor = isSelected
+    ? 'bg-emerald-300'
+    : isHigh
+      ? 'bg-emerald-500'
+      : isMid
+        ? 'bg-emerald-700'
+        : cell.count > 0
+          ? 'bg-emerald-950'
+          : 'bg-white/[0.03]';
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(cell.id)}
+      onMouseEnter={() => onSelect(cell.id)}
+      aria-label={`${cell.dateLabel}: ${cell.count} contributions`}
+      style={{ transformStyle: 'preserve-3d' }}
+      className="relative w-3.5 h-3.5 sm:w-4 sm:h-4 cursor-pointer focus:outline-none"
+    >
+      {/* Base footprint */}
+      <span className="absolute inset-0 bg-white/[0.03] border border-white/[0.05]" />
+
+      {/* Extruded 3D Top Face */}
+      <span
+        style={{ transform: `translateZ(${heightPx}px)` }}
+        className={`absolute inset-0 transition-colors duration-150 ${topColor}`}
+      />
+
+      {/* Front Extruded Face */}
+      <span
+        style={{
+          height: `${heightPx}px`,
+          transformOrigin: 'bottom',
+          transform: 'rotateX(-90deg)',
+        }}
+        className={`absolute bottom-0 left-0 right-0 ${sideColor} opacity-90`}
+      />
+
+      {/* Right Extruded Face */}
+      <span
+        style={{
+          width: `${heightPx}px`,
+          transformOrigin: 'right',
+          transform: 'rotateY(90deg)',
+        }}
+        className={`absolute top-0 bottom-0 right-0 ${sideColor} brightness-75`}
+      />
+    </button>
+  );
+});
+
+SkylineCell.displayName = 'SkylineCell';
+
 export const GitHubActivity3D: React.FC = () => {
   const cells = useMemo(() => generateContributionGrid(), []);
   const peakCells = useMemo(() => cells.filter((c) => c.count >= 10), [cells]);
   const [selectedId, setSelectedId] = useState<number>(() => peakCells[1]?.id ?? 80);
+
+  const handleSelect = useCallback((id: number) => {
+    setSelectedId(id);
+  }, []);
 
   const selectedCell = cells.find((c) => c.id === selectedId) ?? cells[0];
   const totalContributions = useMemo(
@@ -77,13 +155,16 @@ export const GitHubActivity3D: React.FC = () => {
   };
 
   return (
-    <section id="github-activity" className="py-24 relative z-10 border-t border-white/5 overflow-x-clip">
+    <section
+      id="github-activity"
+      className="py-24 relative z-10 border-t border-white/5 overflow-x-clip [content-visibility:auto] [contain-intrinsic-size:auto_620px]"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-b from-[#0b1213] via-[#080d0e] to-[#06090a] border border-white/10 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-          {/* Ambient glow */}
+          {/* Ambient glow (radial-gradient avoids expensive blur filter during scroll) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px]"
+            className="pointer-events-none absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.14)_0%,transparent_70%)]"
           />
 
           {/* Top Header & KPI Stats */}
@@ -128,7 +209,7 @@ export const GitHubActivity3D: React.FC = () => {
           {/* Interactive Inspector Callout + 3D Isometric Skyline */}
           <div className="relative z-10 mt-8 grid lg:grid-cols-12 gap-8 items-center">
             {/* 3D Isometric HTML/CSS Contribution City */}
-            <div className="lg:col-span-8 flex items-center justify-center py-10 sm:py-14 overflow-hidden">
+            <div className="lg:col-span-8 flex items-center justify-center py-10 sm:py-14 overflow-hidden [contain:layout_paint]">
               <div style={{ perspective: '1100px' }} className="w-full flex justify-center">
                 <div
                   style={{
@@ -137,79 +218,14 @@ export const GitHubActivity3D: React.FC = () => {
                   }}
                   className="grid grid-cols-12 sm:grid-cols-24 gap-1.5 sm:gap-2 p-3"
                 >
-                  {cells.map((cell) => {
-                    const isSelected = cell.id === selectedId;
-                    const heightPx = cell.count === 0 ? 4 : Math.min(8 + cell.count * 3.4, 72);
-                    const isHigh = cell.count >= 12;
-                    const isMid = cell.count >= 5 && cell.count < 12;
-
-                    const topColor = isSelected
-                      ? 'bg-white'
-                      : isHigh
-                        ? 'bg-emerald-300'
-                        : isMid
-                          ? 'bg-emerald-500'
-                          : cell.count > 0
-                            ? 'bg-emerald-800/90'
-                            : 'bg-white/[0.06]';
-
-                    const sideColor = isSelected
-                      ? 'bg-emerald-300'
-                      : isHigh
-                        ? 'bg-emerald-500'
-                        : isMid
-                          ? 'bg-emerald-700'
-                          : cell.count > 0
-                            ? 'bg-emerald-950'
-                            : 'bg-white/[0.03]';
-
-                    return (
-                      <button
-                        key={cell.id}
-                        type="button"
-                        onClick={() => setSelectedId(cell.id)}
-                        onMouseEnter={() => setSelectedId(cell.id)}
-                        aria-label={`${cell.dateLabel}: ${cell.count} contributions`}
-                        style={{ transformStyle: 'preserve-3d' }}
-                        className="relative w-3.5 h-3.5 sm:w-4 sm:h-4 cursor-pointer focus:outline-none group"
-                      >
-                        {/* Base footprint */}
-                        <span className="absolute inset-0 bg-white/[0.03] border border-white/[0.05]" />
-
-                        {/* Extruded 3D Top Face */}
-                        <span
-                          style={{
-                            transform: `translateZ(${heightPx}px)`,
-                          }}
-                          className={`absolute inset-0 transition-all duration-200 ${topColor} ${
-                            isSelected || isHigh
-                              ? 'shadow-[0_0_16px_rgba(52,211,153,0.75)]'
-                              : ''
-                          }`}
-                        />
-
-                        {/* Front Extruded Face */}
-                        <span
-                          style={{
-                            height: `${heightPx}px`,
-                            transformOrigin: 'bottom',
-                            transform: 'rotateX(-90deg)',
-                          }}
-                          className={`absolute bottom-0 left-0 right-0 transition-all duration-200 ${sideColor} opacity-90`}
-                        />
-
-                        {/* Right Extruded Face */}
-                        <span
-                          style={{
-                            width: `${heightPx}px`,
-                            transformOrigin: 'right',
-                            transform: 'rotateY(90deg)',
-                          }}
-                          className={`absolute top-0 bottom-0 right-0 transition-all duration-200 ${sideColor} brightness-75`}
-                        />
-                      </button>
-                    );
-                  })}
+                  {cells.map((cell) => (
+                    <SkylineCell
+                      key={cell.id}
+                      cell={cell}
+                      isSelected={cell.id === selectedId}
+                      onSelect={handleSelect}
+                    />
+                  ))}
                 </div>
               </div>
             </div>
