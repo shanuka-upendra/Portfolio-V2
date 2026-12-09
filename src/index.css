@@ -28,15 +28,15 @@
 }
 
 .glass-card {
-  background: linear-gradient(145deg, rgba(16, 26, 25, 0.82), rgba(10, 15, 17, 0.92));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, rgba(16, 26, 25, 0.9), rgba(10, 15, 17, 0.96));
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  background: linear-gradient(145deg, rgba(20, 34, 32, 0.9), rgba(12, 18, 20, 0.95));
+  background: linear-gradient(145deg, rgba(20, 34, 32, 0.95), rgba(12, 18, 20, 0.98));
   border-color: rgba(52, 211, 153, 0.35);
   box-shadow: 0 16px 40px -15px rgba(16, 185, 129, 0.18);
 }

@@ -52,7 +52,7 @@ const StackedProjectCard: React.FC<StackedCardProps> = ({
     >
       <motion.article
         style={{ scale }}
-        className={`group relative w-full rounded-3xl bg-gradient-to-br ${tone} border border-white/12 hover:border-emerald-400/40 transition-colors duration-300 overflow-hidden shadow-[0_-24px_60px_-15px_rgba(0,0,0,0.75)] origin-top`}
+        className={`group relative w-full rounded-3xl bg-gradient-to-br ${tone} border border-white/12 hover:border-emerald-400/40 transition-colors duration-300 overflow-hidden shadow-[0_-24px_60px_-15px_rgba(0,0,0,0.75)] origin-top will-change-transform`}
       >
         {/* Subtle matte grain texture */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 card-grain" />

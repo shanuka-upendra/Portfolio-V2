@@ -55,15 +55,32 @@ export function mapRowToProject(row: SupabaseProjectRow): ProjectCaseStudy {
   };
 }
 
+const CACHE_KEY = 'portfolio_projects_cache_v1';
+
+function readCachedProjects(): ProjectCaseStudy[] | null {
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useProjects() {
-  const [projects, setProjects] = useState<ProjectCaseStudy[]>(staticProjects);
-  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
+  const [projects, setProjects] = useState<ProjectCaseStudy[]>(
+    () => readCachedProjects() ?? staticProjects
+  );
+  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured && !readCachedProjects());
 
   useEffect(() => {
     const client = supabase;
     if (!client) return;
 
     let cancelled = false;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 5000);
 
     const load = async () => {
       try {
@@ -71,14 +88,22 @@ export function useProjects() {
           .from('projects')
           .select('*')
           .eq('is_published', true)
-          .order('sort_order', { ascending: true });
+          .order('sort_order', { ascending: true })
+          .abortSignal(controller.signal);
 
         if (!cancelled && !error && data && data.length > 0) {
-          setProjects((data as SupabaseProjectRow[]).map(mapRowToProject));
+          const mapped = (data as SupabaseProjectRow[]).map(mapRowToProject);
+          setProjects(mapped);
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify(mapped));
+          } catch {
+            // Ignore storage quota errors
+          }
         }
       } catch {
-        // Keep staticProjects fallback on network error
+        // Keep cached or staticProjects fallback on slow/offline network
       } finally {
+        window.clearTimeout(timeoutId);
         if (!cancelled) setLoading(false);
       }
     };
@@ -86,6 +111,8 @@ export function useProjects() {
     load();
     return () => {
       cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 

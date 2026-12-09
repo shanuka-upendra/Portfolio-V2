@@ -299,7 +299,7 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({
         }`}
     >
       {/* Subtle emerald ambient glow behind device */}
-      <div className="absolute -inset-4 bg-emerald-500/10 blur-2xl rounded-full pointer-events-none" />
+      <div className="absolute -inset-4 bg-[radial-gradient(circle,rgba(16,185,129,0.14)_0%,transparent_70%)] rounded-full pointer-events-none" />
 
       {isMobile ? (
         <div className="relative w-full max-w-[270px] rounded-[28px] bg-[#0b1012] border-2 border-white/15 shadow-2xl overflow-hidden">
@@ -311,6 +311,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({
             <img
               src={imageSrc}
               alt={imageAlt || `${slug} preview`}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto block object-contain bg-[#0b1012]"
             />
           ) : (
@@ -335,6 +337,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({
             <img
               src={imageSrc}
               alt={imageAlt || `${slug} preview`}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto block object-contain bg-[#0b1012]"
             />
           ) : (
