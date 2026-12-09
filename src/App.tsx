@@ -32,6 +32,11 @@ const PortfolioHome: React.FC = () => {
   const [showLoader, setShowLoader] = useState(true);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
     let done = false;
     let fadeTimer: number | undefined;
 
