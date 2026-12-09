@@ -49,7 +49,7 @@ export const Hero: React.FC = () => {
       {/* Personalfolio-inspired Orbital Rings & Emerald Radial Spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-emerald-500/12 blur-[140px]"
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.14)_0%,transparent_70%)]"
       />
       <div
         aria-hidden="true"

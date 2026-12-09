@@ -13,8 +13,20 @@ interface DayCell {
 
 const GITHUB_USERNAME = 'shanuka-upendra';
 const CONTRIBUTIONS_API = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`;
+const SKYLINE_CACHE_KEY = 'github_skyline_52w_v1';
 const TOTAL_WEEKS = 52;
 const TOTAL_CELLS = TOTAL_WEEKS * 7;
+
+function readCachedSkyline(): DayCell[] | null {
+  try {
+    const raw = sessionStorage.getItem(SKYLINE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length === TOTAL_CELLS ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 const DEFAULT_TILT = 58;
 const DEFAULT_YAW = -18;
@@ -168,7 +180,7 @@ const SkylineCell = memo<SkylineCellProps>(({ cell, isSelected, onSelect }) => {
 SkylineCell.displayName = 'SkylineCell';
 
 export const GitHubActivity3D: React.FC = () => {
-  const [liveCells, setLiveCells] = useState<DayCell[] | null>(null);
+  const [liveCells, setLiveCells] = useState<DayCell[] | null>(() => readCachedSkyline());
   const [isScrolling, setIsScrolling] = useState(false);
 
   // 3D view rotation state
@@ -195,10 +207,11 @@ export const GitHubActivity3D: React.FC = () => {
 
   const [selectedId, setSelectedId] = useState<number>(() => peakCells[1]?.id ?? cells.length - 1);
 
-  // Fetch live day-by-day GitHub contributions for the past 52 weeks
+  // Fetch live day-by-day GitHub contributions for the past 52 weeks (with 5s timeout + session cache)
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 5000);
 
     const fetchLatest = async () => {
       try {
@@ -211,18 +224,26 @@ export const GitHubActivity3D: React.FC = () => {
         if (active && Array.isArray(json.contributions) && json.contributions.length > 0) {
           const nextCells = buildLiveGrid(json.contributions);
           setLiveCells(nextCells);
+          try {
+            sessionStorage.setItem(SKYLINE_CACHE_KEY, JSON.stringify(nextCells));
+          } catch {
+            // Ignore storage quota errors
+          }
           const peaks = nextCells.filter((c) => c.count >= 10);
           const defaultTarget = peaks[peaks.length - 1] ?? nextCells[nextCells.length - 1];
           if (defaultTarget) setSelectedId(defaultTarget.id);
         }
       } catch {
-        // Keep fallback grid anchored to today's date
+        // Keep cached or fallback grid anchored to today's date
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     };
 
     fetchLatest();
     return () => {
       active = false;
+      window.clearTimeout(timeoutId);
       controller.abort();
     };
   }, []);
@@ -343,28 +364,28 @@ export const GitHubActivity3D: React.FC = () => {
               </h2>
             </div>
 
-            <div className="grid grid-cols-3 gap-6 sm:gap-10">
+            <div className="grid grid-cols-3 gap-3 sm:gap-10">
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">
+                <div className="text-xl sm:text-3xl font-bold text-emerald-400 font-mono">
                   {totalContributions}+
                 </div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mt-1">
+                <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-400 mt-1">
                   Contributions
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-sky-400 font-mono">
+                <div className="text-xl sm:text-3xl font-bold text-sky-400 font-mono">
                   {activeDaysPct}%
                 </div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mt-1">
+                <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-400 mt-1">
                   Days Active
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white font-mono">
+                <div className="text-xl sm:text-3xl font-bold text-white font-mono whitespace-nowrap">
                   7 Builds
                 </div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mt-1">
+                <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-400 mt-1">
                   Shipped Repos
                 </div>
               </div>
@@ -372,29 +393,30 @@ export const GitHubActivity3D: React.FC = () => {
           </div>
 
           {/* Interactive Inspector Callout + 52-Week 3D Isometric Skyline */}
-          <div className="relative z-10 mt-8 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="relative z-10 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* 3D Isometric Contribution City with Drag & Button Rotation */}
-            <div className="lg:col-span-8 flex flex-col items-center">
+            <div className="lg:col-span-8 min-w-0 w-full flex flex-col items-center">
               <div
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerLeave={handlePointerUp}
                 style={{ touchAction: 'pan-y' }}
-                className={`w-full flex items-center justify-center py-14 sm:py-20 overflow-hidden select-none [contain:layout_paint] ${
-                  isDragging ? 'cursor-grabbing' : 'cursor-grab'
-                }`}
+                className={`w-full max-w-full flex items-center justify-center h-[190px] sm:h-auto sm:py-20 overflow-hidden select-none [contain:layout_paint] ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                  }`}
               >
-                <div style={{ perspective: '1200px' }} className="w-full flex justify-center">
+                <div
+                  style={{ perspective: '1200px' }}
+                  className="shrink-0 flex justify-center scale-[0.46] sm:scale-100 origin-center"
+                >
                   <div
                     style={{
                       transform: `rotateX(${tilt}deg) rotateZ(${yaw}deg)`,
                       transformStyle: 'preserve-3d',
                       transition: isDragging || autoRotate ? 'none' : 'transform 250ms ease-out',
                     }}
-                    className={`grid grid-flow-col grid-rows-7 gap-[3px] sm:gap-1 p-2 ${
-                      isScrolling || isDragging ? 'pointer-events-none' : ''
-                    }`}
+                    className={`grid grid-flow-col grid-rows-7 gap-[3px] sm:gap-1 p-2 ${isScrolling || isDragging ? 'pointer-events-none' : ''
+                      }`}
                   >
                     {cells.map((cell) => (
                       <SkylineCell
@@ -436,11 +458,10 @@ export const GitHubActivity3D: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAutoRotate((v) => !v)}
-                  className={`px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
-                    autoRotate
-                      ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-                      : 'bg-white/[0.04] hover:bg-white/10 border-white/10 text-slate-300'
-                  }`}
+                  className={`px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${autoRotate
+                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                    : 'bg-white/[0.04] hover:bg-white/10 border-white/10 text-slate-300'
+                    }`}
                 >
                   {autoRotate ? 'Spinning' : 'Auto-spin'}
                 </button>
@@ -455,7 +476,7 @@ export const GitHubActivity3D: React.FC = () => {
             </div>
 
             {/* Floating Inspector Card */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-4 min-w-0 w-full space-y-4">
               <div className="rounded-2xl bg-[#0d1617]/95 border border-white/15 p-5 space-y-4 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div>

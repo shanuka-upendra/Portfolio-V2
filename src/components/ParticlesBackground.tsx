@@ -12,6 +12,8 @@ export const ParticlesBackground: React.FC = () => {
         let animationFrameId: number;
         let width = (canvas.width = window.innerWidth);
         let height = (canvas.height = window.innerHeight);
+        let lastFrameTime = 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         const handleResize = () => {
             if (!canvas) return;
@@ -19,7 +21,7 @@ export const ParticlesBackground: React.FC = () => {
             height = canvas.height = window.innerHeight;
         };
 
-        window.addEventListener('resize', handleResize);
+        window.addEventListener('resize', handleResize, { passive: true });
 
         const particles: Array<{
             x: number;
@@ -28,7 +30,7 @@ export const ParticlesBackground: React.FC = () => {
             vy: number;
             size: number;
             alpha: number;
-        }> = Array.from({ length: 45 }, () => ({
+        }> = Array.from({ length: 36 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.4,
@@ -37,17 +39,30 @@ export const ParticlesBackground: React.FC = () => {
             alpha: Math.random() * 0.5 + 0.1,
         }));
 
-        const render = () => {
+        const render = (now = 0) => {
+            if (document.hidden) {
+                animationFrameId = requestAnimationFrame(render);
+                return;
+            }
+            // Cap ambient particle updates to ~30fps so scroll stays locked at 60-120fps
+            if (now - lastFrameTime < 33 && lastFrameTime !== 0) {
+                animationFrameId = requestAnimationFrame(render);
+                return;
+            }
+            lastFrameTime = now;
+
             ctx.clearRect(0, 0, width, height);
 
             particles.forEach((p) => {
-                p.x += p.vx;
-                p.y += p.vy;
+                if (!reducedMotion) {
+                    p.x += p.vx;
+                    p.y += p.vy;
 
-                if (p.x < 0) p.x = width;
-                if (p.x > width) p.x = 0;
-                if (p.y < 0) p.y = height;
-                if (p.y > height) p.y = 0;
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+                }
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -55,7 +70,9 @@ export const ParticlesBackground: React.FC = () => {
                 ctx.fill();
             });
 
-            animationFrameId = requestAnimationFrame(render);
+            if (!reducedMotion) {
+                animationFrameId = requestAnimationFrame(render);
+            }
         };
 
         render();

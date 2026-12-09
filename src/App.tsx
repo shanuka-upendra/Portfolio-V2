@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -28,30 +28,55 @@ const GitHubActivity3D = lazy(() =>
 );
 
 const PortfolioHome: React.FC = () => {
-  const [loading, setLoading] = useState(true);
+  const [fadingOut, setFadingOut] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 800);
-    return () => clearTimeout(timer);
-  }, []);
+    let done = false;
+    let fadeTimer: number | undefined;
 
-  if (loading) {
-    return (
-      <div className="fixed inset-0 bg-[#080c0d] flex items-center justify-center z-50">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-600/20 border border-emerald-500 flex items-center justify-center animate-bounce">
-            <div className="w-4 h-4 bg-emerald-400 rounded-full animate-ping" />
-          </div>
-          <span className="font-mono text-xs text-emerald-400 tracking-widest uppercase">
-            Initializing...
-          </span>
-        </div>
-      </div>
-    );
-  }
+    const finish = () => {
+      if (done) return;
+      done = true;
+      setFadingOut(true);
+      fadeTimer = window.setTimeout(() => setShowLoader(false), 260);
+    };
+
+    // Mount the whole app immediately behind the overlay and reveal as soon as ready (max 450ms)
+    const maxTimer = window.setTimeout(finish, 450);
+
+    if (document.readyState === 'complete') {
+      window.setTimeout(finish, 180);
+    } else {
+      window.addEventListener('load', finish, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(maxTimer);
+      if (fadeTimer !== undefined) window.clearTimeout(fadeTimer);
+      window.removeEventListener('load', finish);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#080c0d] text-slate-100 relative selection:bg-emerald-600 selection:text-white">
+      {showLoader && (
+        <div
+          aria-hidden="true"
+          className={`fixed inset-0 bg-[#080c0d] flex items-center justify-center z-50 transition-opacity duration-250 ${
+            fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        >
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-600/20 border border-emerald-500 flex items-center justify-center">
+              <div className="w-3.5 h-3.5 bg-emerald-400 rounded-full animate-ping" />
+            </div>
+            <span className="font-mono text-[11px] text-emerald-400 tracking-widest uppercase">
+              Initializing...
+            </span>
+          </div>
+        </div>
+      )}
       <ParticlesBackground />
       <Navbar />
       <main>
